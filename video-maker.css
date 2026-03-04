@@ -1,0 +1,376 @@
+body {
+  background:#111;
+  color:#eee;
+  font-family: Arial, sans-serif;
+  margin:0;
+  padding:0;
+}
+
+body.locked #videoArea {
+  display:none;
+}
+
+/* LOGO */
+#mlfLogo {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 999999;
+  pointer-events: none;
+}
+
+#mlfLogo img {
+  height: 70px;
+  width: auto;
+  display: block;
+}
+
+/* TOP BAR */
+#topBar {
+  width:100%;
+  padding:15px;
+  background:#990000;
+  color:#fff;
+  font-size:20px;
+  font-weight:bold;
+  text-align:center;
+  letter-spacing:1px;
+  position:relative;
+}
+
+#creditDisplay {
+  position:absolute;
+  right:20px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:14px;
+  font-weight:bold;
+  color:#ffcc66;
+}
+
+/* HAMBURGER */
+#hamburgerBtn {
+  position:absolute;
+  right:20px;
+  top:70px;
+  font-size:26px;
+  background:none;
+  border:none;
+  color:#fff;
+  cursor:pointer;
+  padding:8px 12px;
+  border-radius:6px;
+  transition:0.2s;
+  display:none;
+  z-index:900;
+}
+
+#hamburgerBtn:hover {
+  background:#990000;
+}
+
+/* HAMBURGER MENU */
+#hamburgerMenu {
+  position:fixed;
+  top:0;
+  right:-320px;
+  width:260px;
+  height:100%;
+  background:#1a1a1a;
+  border-left:2px solid #990000;
+  padding:20px;
+  transition:0.3s ease;
+  z-index:2000;
+}
+
+#hamburgerMenu h3 {
+  color:#cc3333;
+  border-bottom:1px solid #990000;
+  padding-bottom:5px;
+  margin-bottom:15px;
+  text-align:center;
+}
+
+.closeMenu {
+  position:absolute;
+  left:15px;
+  top:15px;
+  font-size:22px;
+  background:none;
+  border:none;
+  color:#fff;
+  cursor:pointer;
+  padding:5px 10px;
+  border-radius:6px;
+  transition:0.2s;
+}
+
+.closeMenu:hover {
+  background:#990000;
+}
+
+.menuItem {
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  background:#990000;
+  border:none;
+  border-radius:6px;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* LOGIN SCREEN — ORIGINAL MOTIONLAB STYLE */
+#loginScreen {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 60px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#loginScreen .box {
+  background:#1a1a1a;
+  padding:25px 35px;
+  border-radius:8px;
+  border:1px solid #990000;
+  width:350px;
+  text-align:center;
+}
+
+#loginScreen h2 {
+  color:#cc3333;
+  border-bottom:1px solid #990000;
+  padding-bottom:5px;
+  margin-bottom:15px;
+}
+
+#loginScreen p {
+  color:#ccc;
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+#loginEmail,
+#loginCode {
+  width:100%;
+  padding:8px;
+  margin-top:10px;
+  border:none;
+  border-radius:4px;
+  background:#222;
+  color:#eee;
+  border:1px solid #990000;
+}
+
+#sendCodeBtn,
+#verifyCodeBtn {
+  width:100%;
+  padding:10px 15px;
+  background:#990000;
+  border:none;
+  border-radius:4px;
+  cursor:pointer;
+  color:#fff;
+  font-weight:bold;
+  transition:0.2s;
+  margin-top:15px;
+}
+
+#sendCodeBtn:hover,
+#verifyCodeBtn:hover {
+  background:#bb0000;
+}
+
+#resendCountdown {
+  color:#ff9999;
+  margin-top:10px;
+}
+
+/* MAIN AREA */
+#videoArea {
+  padding:30px;
+  max-width:900px;
+  margin:auto;
+  position:relative;
+}
+
+#uploadSection {
+  background:#1a1a1a;
+  padding:20px;
+  border-radius:8px;
+  border-left:3px solid #990000;
+  border-right:3px solid #990000;
+  margin-bottom:20px;
+}
+
+textarea {
+  width:100%;
+  height:120px;
+  background:#1a1a1a;
+  color:#eee;
+  border:1px solid #990000;
+  border-radius:6px;
+  padding:10px;
+  margin-top:15px;
+}
+
+/* VIDEO PREVIEW */
+#videoPreview {
+  background:#000;
+  min-height:260px;
+  border:2px solid #990000;
+  border-radius:10px;
+  margin-top:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  padding:10px;
+  position:relative;
+}
+
+#previewImage {
+  max-width:100%;
+  max-height:100%;
+  display:none;
+  border-radius:8px;
+  box-shadow:0 0 15px rgba(0,0,0,0.7);
+}
+
+#mlfVideoLayer {
+  position:absolute;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+#mlfTint {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.15));
+  pointer-events:none;
+}
+
+#mlfLyrics {
+  position:relative;
+  z-index:2;
+  padding:20px;
+  text-align:center;
+  font-size:1.3rem;
+  line-height:1.4;
+  color:#eee;
+  text-shadow:0 0 12px rgba(0,0,0,0.9);
+  white-space:pre-line;
+  font-weight:bold;
+}
+
+/* AUDIO PLAYER */
+#defaultPlayer {
+  width:100%;
+  margin-top:15px;
+  background:#0d0d0d;
+  border:1px solid #990000;
+  border-radius:8px;
+  padding:10px;
+}
+
+/* CREDITS POPUP */
+#creditsOverlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:6000;
+}
+
+.storeBox {
+  background:#1a1a1a;
+  border:1px solid #990000;
+  border-radius:10px;
+  padding:20px;
+  width:320px;
+  text-align:center;
+}
+
+.storeOption {
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  background:#990000;
+  border:none;
+  border-radius:6px;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* FEEDBACK POPUP */
+#feedbackOverlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(6px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:6000;
+}
+
+.feedbackBox {
+  background:#1a1a1a;
+  border:1px solid #990000;
+  border-radius:12px;
+  padding:25px;
+  width:420px;
+  max-width:90%;
+  text-align:center;
+}
+
+#feedbackEmail {
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  background:#111;
+  color:#eee;
+  border:1px solid #990000;
+  border-radius:6px;
+}
+
+#feedbackText {
+  width:100%;
+  height:180px;
+  background:#111;
+  color:#eee;
+  border:1px solid #990000;
+  border-radius:6px;
+  padding:10px;
+  margin-top:12px;
+  resize:vertical;
+}
+
+.feedbackBtn {
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  background:#990000;
+  border:none;
+  border-radius:6px;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.feedbackBtn:hover {
+  background:#bb0000;
+}

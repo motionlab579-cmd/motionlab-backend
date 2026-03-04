@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>MotionLab Forge – Music Vid Creator</title>
+  <link rel="stylesheet" href="video-maker.css">
+</head>
+<body class="locked">
+
+  <!-- LOGO -->
+  <div id="mlfLogo">
+    <img src="Motionlogo.png" alt="MotionLab Forge Logo">
+  </div>
+
+  <!-- TOP BAR -->
+  <div id="topBar">
+    MotionLab Forge – Music Vid Creator
+    <div id="creditDisplay">Credits: coming soon</div>
+  </div>
+
+  <!-- HAMBURGER -->
+  <button id="hamburgerBtn">☰</button>
+
+  <div id="hamburgerMenu">
+    <button id="closeMenuBtn" class="closeMenu">✕</button>
+    <h3>Menu</h3>
+
+    <button class="menuItem" id="signInBtn">Sign In (coming soon)</button>
+    <button class="menuItem" id="settingsBtn">Settings (coming soon)</button>
+    <button class="menuItem" id="creditsBtn">Credits / About</button>
+    <button class="menuItem" id="feedbackBtn">Feedback</button>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <div class="box">
+
+    <h2>Sign In</h2>
+    <p>Enter your email to receive a one-time access code.</p>
+
+    <input type="email" id="loginEmail" placeholder="Enter your email">
+
+    <button id="sendCodeBtn">Send Code</button>
+
+    <p id="resendCountdown" style="display:none;">You can resend in 15s</p>
+
+    <p style="margin-top:20px;">Enter your one-time code:</p>
+
+    <input type="text" id="loginCode" placeholder="Enter your code">
+
+    <button id="verifyCodeBtn">Unlock</button>
+
+  </div>
+</div>
+
+
+  <!-- MAIN AREA -->
+  <div id="videoArea">
+    <div id="uploadSection">
+      <h2>MotionLab Forge</h2>
+      <p>Create music videos and lyric videos. Credits and premium features are coming soon.</p>
+
+      <label for="audioFile">Song file (local only):</label>
+      <input type="file" id="audioFile" accept="audio/*" />
+
+      <!-- SIMPLE AUDIO PLAYER -->
+      <audio id="defaultPlayer" controls></audio>
+
+      <p style="margin-top:10px; text-align:center;">
+        <a href="https://melodyforge.site" target="_blank" style="color:#3399ff; font-weight:bold; text-decoration:none;">
+          Don’t have a song? Go to melodyforge.site!
+        </a>
+      </p>
+
+      <textarea id="notes" placeholder="Describe the story or emotion behind your song and how you want the video to reflect it..."></textarea>
+
+      <button id="lyricVideoBtn">Create Lyric Video (coming soon)</button>
+      <button id="fullVideoBtn">Create Full Music Video (coming soon)</button>
+
+      <div id="videoPreview">
+        <img id="previewImage" src="" alt="Preview" />
+        <div id="mlfVideoLayer">
+          <div id="mlfTint"></div>
+          <div id="mlfLyrics">Load a song to begin.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREDITS POPUP -->
+  <div id="creditsOverlay">
+    <div class="storeBox">
+      <h2>Credits / About</h2>
+      <p>MotionLab Forge created by Michael.</p>
+      <p>Credits system and packs are coming soon.</p>
+      <button class="storeOption" id="closeCredits">Close</button>
+    </div>
+  </div>
+
+  <!-- FEEDBACK POPUP -->
+  <div id="feedbackOverlay">
+    <div class="feedbackBox">
+      <h2>Feedback</h2>
+      <p>Tell us what you think about MotionLab Forge.</p>
+
+      <input type="email" id="feedbackEmail" placeholder="ENTER YOUR EMAIL" />
+      <textarea id="feedbackText" placeholder="Write your feedback here..."></textarea>
+
+      <button class="feedbackBtn" id="sendFeedback">Send</button>
+      <button class="feedbackBtn" id="closeFeedback">Close</button>
+    </div>
+  </div>
+
+  <script src="video-maker.js"></script>
+</body>
+</html>

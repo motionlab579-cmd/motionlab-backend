@@ -1,0 +1,6 @@
+@echo off
+echo Starting MotionLab Forge backend...
+echo.
+node server.js
+echo.
+pause
